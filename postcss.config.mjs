@@ -1,5 +1,6 @@
 import tailwind from '@tailwindcss/postcss';
 import cssnano from 'cssnano';
+import defaultPreset from 'cssnano/presets/default';
 import autoprefixer from 'autoprefixer';
 
 export default {
@@ -7,13 +8,11 @@ export default {
 		tailwind(),
 		autoprefixer(),
 		cssnano({
-			preset: [
-				'default',
-				{
-					discardComments: { removeAll: true },
-					normalizeString: { preferredQuote: 'single' },
-				},
-			],
+			preset: defaultPreset,
+			options: {
+				discardComments: { removeAll: true },
+				normalizeString: { preferredQuote: 'single' },
+			},
 		}),
 	],
 };

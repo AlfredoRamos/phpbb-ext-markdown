@@ -12,7 +12,7 @@ import { join, extname, basename, dirname } from 'path';
 const __filename = new URL(import.meta.url).pathname;
 const __dirname = dirname(__filename);
 
-const rootPath = realpathSync(__dirname + '../../../');
+const rootPath = realpathSync(join(__dirname, '../..'));
 const schema = JSON.parse(readFileSync(rootPath + '/composer.json').toString());
 const ext = schema.name.split('/');
 const namespace = '@' + ext[0] + '_' + ext[1];
